@@ -1,0 +1,15 @@
+#!name = Google 搜索 Chrome 推荐弹窗屏蔽
+#!desc = 屏蔽 iOS Safari 使用 Google 搜索时出现的“下载/使用 Chrome”推荐弹窗，不影响正常搜索结果。
+#!author = Codex
+#!system = iOS,iPadOS
+#!system_version = 27.0
+#!loon_version = 3.5.0(969)
+#!tag = Safari,Google,去弹窗
+#!type = normal
+
+[Script]
+http-response ^https:\/\/(?:www\.)?google\.com\/(?:$|search(?:[\/?#]|$)|webhp(?:[\/?#]|$)) script-path=google_chrome_prompt_blocker.js,requires-body=true,timeout=10,tag=屏蔽 Chrome 推荐弹窗
+
+[Mitm]
+hostname = www.google.com, google.com
+
